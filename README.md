@@ -1,4 +1,4 @@
-# spring-base
+# Spring Base: a template for Spring Boot REST services
 
 A starting point for REST services on Spring Boot 2.4 and Java 8. It has no business logic: it wires
 together the parts most services need, so a new project can begin with its own entities and resources.
