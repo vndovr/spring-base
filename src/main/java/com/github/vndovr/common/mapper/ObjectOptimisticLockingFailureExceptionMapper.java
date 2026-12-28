@@ -8,10 +8,9 @@ import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * Indicates conflict during persistence update
- * 
- * @author Vladimir Radchuk
+ * Maps an optimistic locking failure, as translated by Spring, to 409 Conflict
  *
+ * @author Vladimir Radchuk
  */
 @Provider
 @Slf4j
@@ -23,5 +22,4 @@ public class ObjectOptimisticLockingFailureExceptionMapper
     log.error("ObjectOptimisticLockingFailure exception: {}", exception.getMessage());
     return Response.status(Status.CONFLICT).build();
   }
-
 }

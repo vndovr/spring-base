@@ -7,10 +7,10 @@ import javax.ws.rs.ext.Provider;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * Register classes/services/mappers specific for locations
+ * Maps Bean Validation failures (for example a failed {@code @Valid} DTO) to 400 Bad Request with
+ * the violation messages in the body.
  *
  * @author Dmitry Ruchko
- *
  */
 @Provider
 @Slf4j

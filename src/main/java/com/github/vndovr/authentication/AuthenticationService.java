@@ -15,10 +15,10 @@ import com.github.vndovr.common.security.KeyCloakSecuritySettings;
 import lombok.AllArgsConstructor;
 
 /**
- * Authentication service methods
- * 
- * @author Vladimir Radchuk
+ * Talks to the Keycloak token endpoint on behalf of the client application, so the client secret
+ * never leaves the server
  *
+ * @author Vladimir Radchuk
  */
 @Service
 @AllArgsConstructor
@@ -29,10 +29,7 @@ class AuthenticationService {
   private Client client;
 
   /**
-   * Login user to the system
-   * 
-   * @param dto
-   * @return
+   * Logs the user in with the OAuth 2.0 password grant
    */
   public LoginResponseDto login(LoginRequestDto dto) {
     Form form = new Form();
@@ -52,10 +49,7 @@ class AuthenticationService {
   }
 
   /**
-   * Refresh the JWT token
-   * 
-   * @param token
-   * @return
+   * Exchanges a refresh token for a new pair of tokens
    */
   public LoginResponseDto refresh(String token) {
     Form form = new Form();
@@ -74,9 +68,7 @@ class AuthenticationService {
   }
 
   /**
-   * Logout user from the system (for given refresh token)
-   * 
-   * @param token
+   * Ends the Keycloak session the given refresh token belongs to
    */
   public void logout(String token) {
     Form form = new Form();

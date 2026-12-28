@@ -14,9 +14,6 @@ public class RefDto {
 
   /**
    * Builds the reference object from id
-   * 
-   * @param id
-   * @return
    */
   public static RefDto valueOf(long id) {
     RefDto refDto = new RefDto();

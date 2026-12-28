@@ -17,6 +17,9 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 
+/**
+ * Information about the current user
+ */
 @AllArgsConstructor
 @Controller
 @Path("/users")

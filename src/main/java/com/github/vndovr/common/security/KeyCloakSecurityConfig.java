@@ -29,6 +29,13 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import com.github.vndovr.Profiles;
 
+/**
+ * Security configuration of the {@code staging} profile. Stateless: every {@code /api/**} call needs
+ * a Keycloak bearer token, except the login endpoints and the OpenAPI document.
+ *
+ * <p>
+ * Everything outside {@code /api} is public, including the actuator endpoints and the H2 console.
+ */
 @Configuration
 @EnableWebSecurity
 @ComponentScan(basePackageClasses = KeycloakSecurityComponents.class)
@@ -86,5 +93,4 @@ class KeyCloakSecurityConfig extends KeycloakWebSecurityConfigurerAdapter {
     source.registerCorsConfiguration("/**", configuration);
     return source;
   }
-
 }

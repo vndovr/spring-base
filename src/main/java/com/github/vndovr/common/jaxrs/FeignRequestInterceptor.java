@@ -24,10 +24,10 @@ import lombok.SneakyThrows;
 import lombok.Value;
 
 /**
- * Propagates the request header if it exists or get client credentials from keycloak
- * 
- * @author Vladimir Radchuk
+ * Keeps the Authorization header of an outgoing Feign call if there is one, otherwise adds a token
+ * obtained from Keycloak with the client credentials grant
  *
+ * @author Vladimir Radchuk
  */
 @Component
 @AllArgsConstructor
@@ -38,6 +38,7 @@ public class FeignRequestInterceptor implements RequestInterceptor {
 
   private Client client;
 
+  // the token is cached per thread and renewed 5 seconds before it expires
   private static final ThreadLocal<AccessData> holder = new ThreadLocal<>();
 
   @Override
@@ -55,9 +56,7 @@ public class FeignRequestInterceptor implements RequestInterceptor {
   }
 
   /**
-   * Generates the client tokenString to access keycloak
-   * 
-   * @return
+   * Requests a new access token for the client itself (service account)
    */
   private String generateClientToken() {
     Form form = new Form();

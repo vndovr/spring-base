@@ -10,6 +10,9 @@ import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.module.paramnames.ParameterNamesModule;
 
+/**
+ * Configures the JSON mapping of the REST API: ISO-8601 dates, and unknown properties are ignored
+ */
 @Provider
 public class ObjectMapperContextResolver implements ContextResolver<ObjectMapper> {
   private final ObjectMapper objectMapper;
@@ -26,5 +29,4 @@ public class ObjectMapperContextResolver implements ContextResolver<ObjectMapper
   public ObjectMapper getContext(Class<?> type) {
     return objectMapper;
   }
-
 }

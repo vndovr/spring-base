@@ -18,6 +18,10 @@ import feign.DeclarativeContract;
 import feign.MethodMetadata;
 import feign.Request;
 
+/**
+ * Lets Feign clients be declared with JAX-RS annotations ({@code @GET}, {@code @Path},
+ * {@code @QueryParam}...) instead of Feign's own, so clients and resources share one style.
+ */
 public class JAXRSContract extends DeclarativeContract {
 
   static final String ACCEPT = "Accept";
@@ -40,14 +44,11 @@ public class JAXRSContract extends DeclarativeContract {
         }
         if (pathValue.endsWith("/")) {
           // Strip off any trailing slashes, since the template has already had slashes
-          // appropriately
-          // added
+          // appropriately added
           pathValue = pathValue.substring(0, pathValue.length() - 1);
         }
         // jax-rs allows whitespace around the param name, as well as an optional regex. The
-        // contract
-        // should
-        // strip these out appropriately.
+        // contract should strip these out appropriately.
         pathValue = pathValue.replaceAll("\\{\\s*(.+?)\\s*(:.+?)?\\}", "\\{$1\\}");
         data.template().uri(pathValue);
       }
@@ -78,8 +79,7 @@ public class JAXRSContract extends DeclarativeContract {
         methodAnnotationValue = "/" + methodAnnotationValue;
       }
       // jax-rs allows whitespace around the param name, as well as an optional regex. The contract
-      // should
-      // strip these out appropriately.
+      // should strip these out appropriately.
       methodAnnotationValue =
           methodAnnotationValue.replaceAll("\\{\\s*(.+?)\\s*(:.+?)?\\}", "\\{$1\\}");
       data.template().uri(methodAnnotationValue, true);

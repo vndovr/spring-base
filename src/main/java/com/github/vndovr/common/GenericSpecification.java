@@ -8,7 +8,16 @@ import javax.persistence.criteria.Root;
 import org.springframework.data.jpa.domain.Specification;
 import com.github.vndovr.common.SearchCriteria.Operation;
 
-
+/**
+ * Builds a JPA predicate from a single {@link SearchCriteria}. Combine several with
+ * {@code Specification.and()/or()}.
+ *
+ * <p>
+ * {@code GREATER} and {@code LESS} are not implemented: like any unknown operation they match every
+ * row.
+ *
+ * @param <T> entity type
+ */
 public class GenericSpecification<T> implements Specification<T> {
 
   private static final long serialVersionUID = 1L;

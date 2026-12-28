@@ -7,10 +7,10 @@ import javax.ws.rs.ext.Provider;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * Register classes/services/mappers specific for locations
+ * Maps the remaining Bean Validation errors to 400 Bad Request.
+ * {@link ConstraintViolationExceptionMapper} is more specific and wins for constraint violations.
  *
  * @author Dmitry Ruchko
- *
  */
 @Provider
 @Slf4j

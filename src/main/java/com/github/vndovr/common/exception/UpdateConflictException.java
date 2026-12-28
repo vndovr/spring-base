@@ -4,10 +4,9 @@ import javax.ws.rs.WebApplicationException;
 import javax.ws.rs.core.Response.Status;
 
 /**
- * Indicates that update conflict occured
- * 
- * @author Vladimir Radchuk
+ * Indicates that update conflict occurred
  *
+ * @author Vladimir Radchuk
  */
 public class UpdateConflictException extends WebApplicationException {
 

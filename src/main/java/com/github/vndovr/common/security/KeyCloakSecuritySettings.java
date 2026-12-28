@@ -7,6 +7,9 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import lombok.Getter;
 import lombok.Setter;
 
+/**
+ * Keycloak connection settings from the {@code keycloak.*} properties
+ */
 @Configuration
 @EnableAsync
 @EnableScheduling

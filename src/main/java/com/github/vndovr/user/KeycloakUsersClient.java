@@ -8,6 +8,9 @@ import javax.ws.rs.core.MediaType;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.springframework.cloud.openfeign.FeignClient;
 
+/**
+ * Client for the user search of the Keycloak admin REST API
+ */
 @FeignClient(name = "keycloak-users",
     url = "${keycloak.auth-server-url}admin/realms/${keycloak.realm}/users")
 @Consumes(MediaType.APPLICATION_JSON)

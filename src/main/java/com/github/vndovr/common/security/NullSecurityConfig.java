@@ -32,6 +32,9 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import com.github.vndovr.Profiles;
 
+/**
+ * Security configuration of the {@code testing} profile: every request is permitted
+ */
 @Configuration
 @EnableWebSecurity
 @ComponentScan(basePackageClasses = KeycloakSecurityComponents.class)
@@ -97,5 +100,4 @@ class NullSecurityConfig extends KeycloakWebSecurityConfigurerAdapter {
   public KeycloakSecurityContext keycloakSecurityContext() {
     return null;
   }
-
 }

@@ -12,10 +12,10 @@ import org.hibernate.annotations.UpdateTimestamp;
 import lombok.Data;
 
 /**
- * Base class for domain object with versioning
- * 
- * @author Vladimir Radchuk
+ * Base class for JPA entities: generated id, creation and update timestamps, and a version column
+ * for optimistic locking
  *
+ * @author Vladimir Radchuk
  */
 @Data
 @MappedSuperclass
@@ -23,7 +23,6 @@ public class DomainObject {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   protected Long id;
-
 
   @CreationTimestamp
   @Column(updatable = false)

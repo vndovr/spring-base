@@ -7,10 +7,9 @@ import feign.FeignException;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * Register classes/services/mappers specific for locations
+ * Passes the status and body of a failed downstream (Feign) call through to the client.
  *
  * @author Dmitry Ruchko
- *
  */
 @Provider
 @Slf4j

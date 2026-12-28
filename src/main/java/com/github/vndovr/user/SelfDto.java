@@ -27,5 +27,4 @@ public class SelfDto {
 
   @Schema(description = "List of groups this user belongs to")
   private Set<String> groups;
-
 }

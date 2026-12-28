@@ -10,6 +10,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import com.github.vndovr.Profiles;
 
+/**
+ * Builds the Keycloak adapter configuration from {@code application.yml} instead of the adapter's
+ * default {@code WEB-INF/keycloak.json}
+ */
 @Configuration
 @Profile(Profiles.STAGING)
 public class KeyCloakConfigResolver extends KeycloakSpringBootConfigResolver {

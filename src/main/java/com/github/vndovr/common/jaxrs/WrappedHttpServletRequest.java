@@ -24,6 +24,10 @@ import javax.servlet.http.HttpUpgradeHandler;
 import javax.servlet.http.Part;
 import lombok.AllArgsConstructor;
 
+/**
+ * Delegates everything to the original request, except that {@code getHeader} and
+ * {@code getHeaders} pretend there is no {@code Origin} header
+ */
 @AllArgsConstructor
 public class WrappedHttpServletRequest implements HttpServletRequest {
   private HttpServletRequest delegate;

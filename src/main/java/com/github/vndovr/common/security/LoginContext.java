@@ -13,18 +13,15 @@ import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
 /**
- * Wraps and extracts information about current user
- * 
- * @author Vladimir Radchuk
+ * Reads information about the current user from the Keycloak token of the current request
  *
+ * @author Vladimir Radchuk
  */
 @Component
 public class LoginContext {
 
   /**
-   * Returns the user id of logged in user
-   * 
-   * @return
+   * Returns the login ({@code preferred_username}) of the user, or a placeholder without a token
    */
   public String getUserId() {
     return Optional.ofNullable(keycloakSecurityContext())
@@ -33,9 +30,7 @@ public class LoginContext {
   }
 
   /**
-   * Returns the list of roles assigned to user
-   * 
-   * @return
+   * Returns the realm roles of the user; client roles are not included
    */
   public Set<String> getRoles() {
     return Optional.ofNullable(keycloakSecurityContext()).map(
@@ -44,9 +39,8 @@ public class LoginContext {
   }
 
   /**
-   * Returns the list of groups assigned to user
-   * 
-   * @return
+   * Returns the groups of the user. Needs a "groups" claim, which Keycloak adds only when a group
+   * membership mapper is configured for the client
    */
   @SuppressWarnings("unchecked")
   public Set<String> getGroups() {
@@ -57,12 +51,8 @@ public class LoginContext {
         .orElse(Collections.emptySet());
   }
 
-
   /**
-   * Checks if user has specific role assigned
-   * 
-   * @param role
-   * @return
+   * Checks if the user has at least one of the given roles
    */
   public boolean hasRole(String... roles) {
     Set<String> userRoles = getRoles();
@@ -75,9 +65,7 @@ public class LoginContext {
   }
 
   /**
-   * Returns the user name
-   * 
-   * @return
+   * Returns the full name of the user
    */
   public String getName() {
     return Optional.ofNullable(keycloakSecurityContext())
@@ -86,8 +74,6 @@ public class LoginContext {
 
   /**
    * Returns the user email
-   * 
-   * @return
    */
   public String getUserEmail() {
     return Optional.ofNullable(keycloakSecurityContext())
@@ -95,9 +81,7 @@ public class LoginContext {
   }
 
   /**
-   * Returns the username
-   * 
-   * @return
+   * Returns the first name of the user
    */
   public String getFirstName() {
     return Optional.ofNullable(keycloakSecurityContext())
@@ -106,9 +90,7 @@ public class LoginContext {
   }
 
   /**
-   * Returns the username
-   * 
-   * @return
+   * Returns the last name of the user
    */
   public String getLastName() {
     return Optional.ofNullable(keycloakSecurityContext())
@@ -117,9 +99,7 @@ public class LoginContext {
   }
 
   /**
-   * Returns the keycloack security context if one exists
-   * 
-   * @return
+   * Returns the Keycloak security context, or null if the request has no Keycloak token
    */
   public KeycloakSecurityContext keycloakSecurityContext() {
     HttpServletRequest request =

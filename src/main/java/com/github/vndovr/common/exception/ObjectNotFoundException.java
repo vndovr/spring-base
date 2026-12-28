@@ -5,9 +5,8 @@ import javax.ws.rs.core.Response.Status;
 
 /**
  * Indicates that entity was not found in the persistence storage
- * 
- * @author Vladimir Radchuk
  *
+ * @author Vladimir Radchuk
  */
 public class ObjectNotFoundException extends WebApplicationException {
 

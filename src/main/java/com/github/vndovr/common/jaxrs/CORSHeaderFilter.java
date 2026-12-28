@@ -12,6 +12,14 @@ import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
+/**
+ * Adds permissive CORS headers to every response, then hides the {@code Origin} header from the
+ * rest of the chain (see {@link WrappedHttpServletRequest}) so that Spring does not run its own CORS
+ * checks.
+ *
+ * <p>
+ * This allows any origin. Restrict it before exposing the application.
+ */
 @Order(Ordered.HIGHEST_PRECEDENCE)
 @Component
 public class CORSHeaderFilter implements Filter {
@@ -27,5 +35,4 @@ public class CORSHeaderFilter implements Filter {
     httpServletResponse.setHeader("Access-Control-Max-Age", "1209600");
     chain.doFilter(new WrappedHttpServletRequest((HttpServletRequest) request), response);
   }
-
 }

@@ -19,15 +19,18 @@ import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.fasterxml.jackson.module.paramnames.ParameterNamesModule;
 import lombok.AllArgsConstructor;
 
+/**
+ * JMS setup: JSON messages over topics (publish/subscribe). The broker itself is an embedded
+ * ActiveMQ configured in {@code application.yml}.
+ */
 @Configuration
 @EnableJms
 @AllArgsConstructor
 public class JMSConfiguration {
 
   /**
-   * Listener factory for ActiveMQ
-   * 
-   * @return
+   * Listener factory for topics. Refer to it from
+   * {@code @JmsListener(containerFactory = "topicListenerFactory")}
    */
   @Bean
   public JmsListenerContainerFactory<?> topicListenerFactory(MessageConverter messageConverter) {
@@ -38,9 +41,8 @@ public class JMSConfiguration {
   }
 
   /**
-   * Message converter for Java8 date types
-   * 
-   * @return
+   * Converts messages to JSON text with Java 8 date support. The Java class name travels in the
+   * {@code _type} property, so both sides must share the DTO classes
    */
   @Bean
   public MessageConverter messageConverter() {
@@ -58,6 +60,9 @@ public class JMSConfiguration {
     return converter;
   }
 
+  /**
+   * Template that publishes JSON messages to topics
+   */
   @Bean
   public JmsTemplate jmsTemplate(ConnectionFactory connectionFactory) {
     JmsTemplate template = new JmsTemplate();

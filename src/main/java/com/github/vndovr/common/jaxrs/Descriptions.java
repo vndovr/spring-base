@@ -2,9 +2,8 @@ package com.github.vndovr.common.jaxrs;
 
 /**
  * Standard descriptions for some http status codes
- * 
- * @author Vladimir Radchuk
  *
+ * @author Vladimir Radchuk
  */
 public interface Descriptions {
 
@@ -24,5 +23,4 @@ public interface Descriptions {
 
   public static final String D500 =
       "Internal Server Error. The service call has not succeeded. The string in the body may contain the details.";
-
 }

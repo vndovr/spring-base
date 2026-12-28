@@ -36,6 +36,10 @@ import io.swagger.v3.oas.annotations.info.Info;
 import io.swagger.v3.oas.annotations.security.SecurityScheme;
 import io.swagger.v3.oas.annotations.servers.Server;
 
+/**
+ * Entry point. It is also the Jersey configuration: every REST resource and exception mapper has to
+ * be registered in the constructor below
+ */
 @SpringBootApplication
 @OpenAPIDefinition(
     info = @Info(title = "API", version = "v1", description = "REST APIs",
@@ -75,17 +79,13 @@ public class Application extends ResourceConfig {
 
   /**
    * MAIN method of the application
-   * 
-   * @param args
    */
   public static void main(String[] args) {
     SpringApplication.run(Application.class, args);
   }
 
   /**
-   * Mapping between DTO and Domain objects
-   * 
-   * @return
+   * Mapper between DTO and domain objects. Collections are replaced, not merged
    */
   @Bean
   public ModelMapper modelMapper() {
@@ -94,11 +94,8 @@ public class Application extends ResourceConfig {
     return modelMapper;
   }
 
-
   /**
    * JaxRS http REST client (mainly for keycloak now)
-   * 
-   * @return
    */
   @Bean
   public Client client() {
@@ -111,5 +108,4 @@ public class Application extends ResourceConfig {
                 .registerModule(new JavaTimeModule()),
             JacksonJaxbJsonProvider.DEFAULT_ANNOTATIONS)));
   }
-
 }

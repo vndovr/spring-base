@@ -17,6 +17,9 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+/**
+ * Public endpoints that exchange user credentials or a refresh token for Keycloak tokens
+ */
 @AllArgsConstructor
 @Controller
 @Slf4j
@@ -72,6 +75,4 @@ public class AuthenticationResource {
   public Response refresh(@Valid RefreshTokenDto dto) {
     return Response.ok(authenticationService.refresh(dto.getToken())).build();
   }
-
-
 }

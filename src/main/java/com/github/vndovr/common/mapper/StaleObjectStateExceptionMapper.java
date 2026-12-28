@@ -8,10 +8,9 @@ import org.hibernate.StaleObjectStateException;
 import lombok.extern.slf4j.Slf4j;
 
 /**
- * Indicates conflict during persistence update
- * 
- * @author Vladimir Radchuk
+ * Maps an optimistic locking failure, as thrown by Hibernate itself, to 409 Conflict
  *
+ * @author Vladimir Radchuk
  */
 @Provider
 @Slf4j
@@ -22,5 +21,4 @@ public class StaleObjectStateExceptionMapper implements ExceptionMapper<StaleObj
     log.error("StaleObjectState exception: {}", exception.getMessage());
     return Response.status(Status.CONFLICT).build();
   }
-
 }
